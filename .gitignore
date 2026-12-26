@@ -1,0 +1,8 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.log
+
+# Large PDFs (>50 MB) are hosted via GitHub Releases instead of inside Git:
+books/*.pdf

@@ -1,0 +1,304 @@
+{
+  "site": {
+    "nameZh": "方寸译馆",
+    "nameEn": "THE SLEIGHT ARCHIVE",
+    "tagline": "纸牌、银币与错引的艺术——经典魔术典籍中英译本馆",
+    "description": "收录并分享外文经典魔术书籍的精校译本与中英对照插图本。保留原书图谱、页码对照与专业术语考据，供魔术同好研读交流。",
+    "notice": "本站所收录译本均源于个人学习整理，仅供魔术爱好者研习与双语对照参考；原书文字与摄影版权归原作者及原出版机构所有。"
+  },
+  "quotes": [
+    {
+      "zh": "少了错引，魔术就根本称不上魔术。",
+      "en": "Magic without misdirection is simply not Magic.",
+      "source": "托尼·斯莱迪尼 · 《斯莱迪尼的魔术》序言"
+    },
+    {
+      "zh": "你可以把错引想成一块织物。魔术效果是醒目的图案，错引是织出图案的丝线。",
+      "en": "Think of misdirection as a fabric. The effect is the pattern; misdirection is the threads which weave it.",
+      "source": "托尼·斯莱迪尼 · 《斯莱迪尼的魔术》序言"
+    },
+    {
+      "zh": "只有把错引与时机合在一起，才能造成以假乱真的幻象，产生真正神奇的效果。",
+      "en": "Only when you combine misdirection and timing do you achieve a true illusion; a really magical effect.",
+      "source": "托尼·斯莱迪尼 · 《斯莱迪尼的魔术》序言"
+    },
+    {
+      "zh": "手伸出去掉包时，心里只想一个“拿”字，由“放”造成的停顿便一并消失了。",
+      "en": "When your hand advances to make the switch, think only 'take', and eliminate the hesitation.",
+      "source": "托尼·斯莱迪尼 · 《斯莱迪尼的魔术》序言"
+    }
+  ],
+  "categories": [
+    { "id": "all", "label": "全部典籍", "suit": "✦" },
+    { "id": "misdirection", "label": "错引与理论", "suit": "♣" },
+    { "id": "coins", "label": "硬币近景", "suit": "♦" },
+    { "id": "cards", "label": "纸牌手法", "suit": "♠" },
+    { "id": "parlor", "label": "沙龙与经典", "suit": "♥" }
+  ],
+  "books": [
+    {
+      "id": "magic-of-slydini",
+      "archiveNo": "NO. 01",
+      "titleZh": "斯莱迪尼的魔术",
+      "titleEn": "The Magic of Slydini",
+      "edition": "中英对照插图本",
+      "author": "刘易斯·甘森（Lewis Ganson）著并摄影",
+      "master": "托尼·斯莱迪尼（Tony Slydini）",
+      "provenance": "初版由英国伦敦哈里·斯坦利（Harry Stanley · Unique Magic Studio）印行，后由 Supreme 与 L&L Publishing 重印",
+      "cover": "./assets/covers/magic-of-slydini.png",
+      "pdfUrl": "https://github.com/dengjiajv/magic-library/releases/download/books-v1/the-magic-of-slydini-bilingual.pdf",
+      "releaseUrl": "https://github.com/dengjiajv/magic-library/releases/tag/books-v1",
+      "downloadName": "斯莱迪尼的魔术（中英对照）.pdf",
+      "format": "PDF · 矢量排印 + 原版实拍图",
+      "fileSize": "79.8 MB",
+      "fileBytes": 83631566,
+      "sha256": "05af87026b35ca72daeee1ec59a28795bf73ebca782acfc9bac1a1b8deac2004",
+      "pages": 173,
+      "originalPages": 163,
+      "photos": 465,
+      "chaptersCount": 14,
+      "updatedAt": "2026-12-26",
+      "categories": ["misdirection", "coins", "cards", "parlor"],
+      "primarySuit": "♣",
+      "props": ["硬币", "纸牌", "纸团", "海绵球", "香烟", "丝巾", "绳索", "报纸"],
+      "featured": true,
+      "summary": "近景魔术大师托尼·斯莱迪尼的传世经典，由刘易斯·甘森亲自执笔并拍摄 465 幅分解照片。全书系统揭秘斯莱迪尼独步天下的「落膝暗托（Lapping）」「时机与弱拍（Timing & Off-Beat）」及「错引体系」，并完整收录《硬币穿桌》《飞越头顶的纸团》《直升机纸牌》《打结丝巾》《撕报还原》等十四套代表作。",
+      "editionNotes": "以英文电子版为底本，按段中英双栏对照排印。正文页码沿用原书印刷页码（原书第 1 页即原 PDF 第 4 页），并校正了原底本中的明确排印、断词与字符误识；涉及动作或尺寸细节之处另加“译注”，保留原文供读者核对，正文图号支持书签与跳转。",
+      "copyrightNote": "原书电子版版权声明载于 PDF 第 2 页（Digital Rights © 2006 Lybrary.com）。本中英对照译本仅用于个人学习与魔术艺术研究交流。",
+      "chapters": [
+        {
+          "no": "序",
+          "zh": "序言",
+          "en": "Foreword",
+          "origPage": 2,
+          "bookPage": 5,
+          "tag": "错引与表演哲学",
+          "suit": "♣"
+        },
+        {
+          "no": "01",
+          "zh": "把膝头当作暗托（一）姿势与时机",
+          "en": "The Art of Using the Lap as a Servante—Part One, Position and Timing",
+          "origPage": 6,
+          "bookPage": 11,
+          "tag": "落膝基础 · 雅各布·戴利整理",
+          "suit": "♣"
+        },
+        {
+          "no": "02",
+          "zh": "把膝头当作暗托（二）错引",
+          "en": "The Art of Using the Lap as a Servante—Part Two, Misdirection",
+          "origPage": 12,
+          "bookPage": 18,
+          "tag": "落膝错引",
+          "suit": "♣"
+        },
+        {
+          "no": "03",
+          "zh": "纸团入帽",
+          "en": "The Paper Balls in the Hat",
+          "origPage": 17,
+          "bookPage": 23,
+          "tag": "近景纸团",
+          "suit": "♥"
+        },
+        {
+          "no": "04",
+          "zh": "斯莱迪尼的新香烟奇迹",
+          "en": "Slydini's New Cigarette Miracle",
+          "origPage": 28,
+          "bookPage": 34,
+          "tag": "香烟手法",
+          "suit": "♥"
+        },
+        {
+          "no": "05",
+          "zh": "一支烟变两支",
+          "en": "Two Cigarettes from One",
+          "origPage": 34,
+          "bookPage": 39,
+          "tag": "香烟近景",
+          "suit": "♥"
+        },
+        {
+          "no": "06",
+          "zh": "香烟幻想曲",
+          "en": "Cigarette Fantasy",
+          "origPage": 42,
+          "bookPage": 45,
+          "tag": "香烟流程",
+          "suit": "♥"
+        },
+        {
+          "no": "07",
+          "zh": "海绵球魔术",
+          "en": "Sponge Ball Magic",
+          "origPage": 58,
+          "bookPage": 60,
+          "tag": "海绵球",
+          "suit": "♦"
+        },
+        {
+          "no": "08",
+          "zh": "硬币穿桌",
+          "en": "Coins through the Table",
+          "origPage": 71,
+          "bookPage": 72,
+          "tag": "硬币经典",
+          "suit": "♦"
+        },
+        {
+          "no": "09",
+          "zh": "斯莱迪尼新版硬币穿桌",
+          "en": "Slydini's New Version of the Coins through Table",
+          "origPage": 99,
+          "bookPage": 100,
+          "tag": "硬币进阶",
+          "suit": "♦"
+        },
+        {
+          "no": "10",
+          "zh": "飞越头顶的纸团",
+          "en": "The Flight of the Paper Balls",
+          "origPage": 107,
+          "bookPage": 109,
+          "tag": "经典喜剧近景",
+          "suit": "♥"
+        },
+        {
+          "no": "11",
+          "zh": "绳上戏法",
+          "en": "Rope Trickery",
+          "origPage": 116,
+          "bookPage": 120,
+          "tag": "绳索",
+          "suit": "♥"
+        },
+        {
+          "no": "12",
+          "zh": "直升机纸牌",
+          "en": "The Helicopter Card",
+          "origPage": 125,
+          "bookPage": 128,
+          "tag": "纸牌经典",
+          "suit": "♠"
+        },
+        {
+          "no": "13",
+          "zh": "斯莱迪尼的打结丝巾",
+          "en": "Slydini's Knotted Silks",
+          "origPage": 136,
+          "bookPage": 140,
+          "tag": "沙龙丝巾",
+          "suit": "♥"
+        },
+        {
+          "no": "14",
+          "zh": "斯莱迪尼的撕报还原",
+          "en": "Slydini's Torn and Restored Newspaper",
+          "origPage": 155,
+          "bookPage": 163,
+          "tag": "舞台撕报",
+          "suit": "♥"
+        }
+      ],
+      "glossary": [
+        {
+          "zh": "错引",
+          "en": "misdirection",
+          "suit": "♣",
+          "desc": "通过目光、话语、动作和停顿，引导观众在特定时刻注意某件事，从而忽略另一件事。"
+        },
+        {
+          "zh": "时机与节拍",
+          "en": "timing · off beat",
+          "suit": "♣",
+          "desc": "既指动作落在何时，也指动作和台词的先后、快慢。弱拍是动作或注意力自然松弛的一刻。"
+        },
+        {
+          "zh": "暗托",
+          "en": "servante",
+          "suit": "♦",
+          "desc": "魔术桌后暗置的承物托板或袋。坐着表演时，双腿并拢形成的膝头可以起同样的作用。"
+        },
+        {
+          "zh": "落膝与取回",
+          "en": "lapping · retrieval",
+          "suit": "♦",
+          "desc": "落膝指暗中让物件落到大腿上，取回则是把它悄悄拿回手里。两者都要有自然、合理的动作作掩护。"
+        },
+        {
+          "zh": "休止姿势",
+          "en": "rest position",
+          "suit": "♠",
+          "desc": "两手松松地搁在近身的桌沿，身体放松，既可结束上一串动作，也可由此起手。"
+        },
+        {
+          "zh": "掌藏",
+          "en": "palm · palming",
+          "suit": "♠",
+          "desc": "手看似自然张合，物件却暗藏在掌中。拇指藏法（thumb palm）则借拇指把物件夹在手侧。"
+        },
+        {
+          "zh": "手指的编号",
+          "en": "first · second · third · little",
+          "suit": "♠",
+          "desc": "依次指食指、中指、无名指、小指。拇指另计。“手指末节”指最靠近指尖的一节。"
+        },
+        {
+          "zh": "视角与方位",
+          "en": "exposed view · rear view",
+          "suit": "♣",
+          "desc": "左右以表演者为准，另有说明时从其说明。前方通常朝观众，后方靠自己。揭秘视角特意露出观众看不到的动作。"
+        },
+        {
+          "zh": "台词与做戏",
+          "en": "patter · by-play",
+          "suit": "♥",
+          "desc": "引号内是可以直接说出口的话。括号内多为动作提示。台词中的停顿常与下一幅照片的动作相接。"
+        },
+        {
+          "zh": "尺寸",
+          "en": "inches",
+          "suit": "♦",
+          "desc": "保留原书英寸。1 英寸为 2.54 厘米。原书币种、报纸规格与道具名称按其所处年代译出。"
+        }
+      ],
+      "excerpt": {
+        "titleZh": "序言节选 · 论错引、时机与“只想着拿”",
+        "titleEn": "Excerpt from the Foreword — On Misdirection, Timing & the Switch",
+        "pageNote": "原书正文第 2–4 页 · 本版第 5–8 页",
+        "paragraphs": [
+          {
+            "zh": "不过，正如让·于加尔、达里尔·菲茨基等人所指出的，少了错引，魔术就根本称不上魔术。职业魔术师准备上场时，心里很清楚，连最精明的人也得瞒得过才行。我发现，错引用得好，就能做到这一点。",
+            "en": "However, as has been pointed out by Jean Hugard, Dariel Fitzkee and others; Magic without misdirection is simply not Magic. When a professional magician gets ready to perform, he knows that he must fool even the smartest people. I have found that proper misdirection makes this possible."
+          },
+          {
+            "zh": "错引无法单独拿出来，孤立地讲。三言两语讲不清，写上许多段也讲不清。它和每一个魔术效果都交织在一起，分也分不开。",
+            "en": "Misdirection is not a separate entity; an independent thing. It cannot be explained in a few words, nor yet in a great number of paragraphs. It is inextricably woven into every magical effect."
+          },
+          {
+            "zh": "你可以把错引想成一棵树。树干托起大枝，大枝上长着许多细枝，细枝上又有无数叶子、花朵和果实。几十根大枝、几百根细枝、几千片叶子，才长成这么一棵树。我们一眼望去，看到的是整棵树的模样，可这模样是一点一滴积累起来的。错引的作用就在这里，它把一个效果一点点地建立起来。",
+            "en": "You can think of misdirection as of a tree. The trunk holds up the boughs which sport many twigs, and they in turn have myriad leaves, blossoms and fruit. This tree is made of thousands of leaves, hundreds of twigs, scores of boughs. What we see is the overall picture, but this is a cumulative effect. This is the role of misdirection: to build an effect."
+          },
+          {
+            "zh": "你也可以把错引想成一块织物。魔术效果是上面醒目的花样、图案，错引是织出图案的丝线。纺线织布，得慢慢来，仔细地一步步做。一根线走错了地方，就可能毁掉最后的效果。",
+            "en": "Or, think of misdirection as a fabric. The effect is the design, the pattern, which stands out; misdirection is the threads which weave it. It must be spun slowly, carefully, a step at a time. A misplaced thread can ruin the final effect."
+          },
+          {
+            "zh": "再谈几句时机。和错引一样，时机也离不开实际表演。魔术既少不得错引，也少不得时机。单靠错引，你就能把东西变没，或把它变出来。单凭时机拿捏得好，也能做到。可是，只有把两者合在一起，才能造成以假乱真的幻象，产生真正神奇的效果。",
+            "en": "A word about timing; although—like misdirection—it cannot be divorced from performance. As Magic cannot be brought about without misdirection, it cannot be done without timing. You can vanish an object or produce it, using only misdirection. You can accomplish the same end with proper timing alone. But, it is only when you combine misdirection and timing that you achieve a true illusion; a really magical effect."
+          },
+          {
+            "zh": "练习掉包手法时，有个念头很值得琢磨。要把一样东西换成另一样，人们通常想的是“放下，再拿起”。你掌中暗藏着一支烟，想拿它去换桌上的一小本纸火柴。心里千万别想着“放下”香烟，再“拿起”火柴本。哪怕你的手比念头还快，这么想也不行。“放”和“拿”之间那一刹那的迟疑，你始终躲不过去。可是，手伸出去掉包时，心里只想一个“拿”字，由“放”这个念头造成的停顿，再短也一并消失了。",
+            "en": "A mental attitude which it will pay you to perform is that involved in doing a switch. Generally speaking, when you want to switch one object for another, the mind usually thinks in terms of \"leave and take\". You have palmed a cigarette and want to switch it for a match folder which rests on your table. Don't think \"leave\" the cigarette and \"take\" the match folder. Even if your hands could surpass the velocity of your thought, it won't work; you will never avoid the split second hesitation between \"leave\" and \"take\". However, if when your hand advances to make the switch you think only \"take\" you eliminate the hesitation—even if it is infinitesimal—which the thought \"leave\" makes for."
+          },
+          {
+            "zh": "所以，要用掌中暗藏的香烟去换火柴本，只管想着把火柴本拿起来。手指为了拿火柴本而自然张开，香烟随之松脱，靠自身的重量落下去。结果怎样？一个连贯的动作，毫无迟疑，毫无间断。看起来就是伸手拿了样东西。",
+            "en": "Thus, you want to switch the palmed cigarette for the match folder: Think only that you have to pick up the folder. As your fingers open naturally to pick up the folder, the cigarette is released and—by the law of gravity—drops of its own weight. Result: one continuous motion, no hesitation, no break, a simple picking up."
+          }
+        ]
+      }
+    }
+  ]
+}

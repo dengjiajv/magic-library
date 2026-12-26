@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="baize">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>方寸译馆 · The Sleight Archive — 经典魔术典籍中英译本</title>
+  <meta name="description" content="分享外文经典魔术书籍的精校中文译本与中英对照插图本——涵盖纸牌、硬币、错引与近景沙龙经典。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1B17'/%3E%3Crect x='5' y='5' width='54' height='54' rx='10' fill='none' stroke='%23D4AF6A' stroke-width='2'/%3E%3Cpath d='M32 14 L46 32 L32 50 L18 32 Z' fill='none' stroke='%23D4AF6A' stroke-width='2.2'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23D4AF6A'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <div class="baize-grain" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="方寸译馆首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
+            <rect x="2.5" y="2.5" width="35" height="35" rx="7" stroke="currentColor" stroke-width="1.3" opacity="0.65" />
+            <path d="M20 8.5 L29.5 20 L20 31.5 L10.5 20 Z" stroke="currentColor" stroke-width="1.4" />
+            <circle cx="20" cy="20" r="3" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-zh">方寸译馆</span>
+          <span class="brand-en">THE SLEIGHT ARCHIVE</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#catalog">典籍馆藏</a>
+        <a href="#lexicon">近景术语</a>
+        <a href="#about">关于译馆</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="切换绒桌暗色或纸本浅色模式" title="切换近景绒桌 / 象牙纸本">
+          <span class="toggle-pip" aria-hidden="true">♦</span>
+          <span class="toggle-label" id="themeLabel">纸本模式</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="suit" aria-hidden="true">♠</span>
+            <span>近景与经典魔术典籍中文译本</span>
+            <span class="suit suit-red" aria-hidden="true">♦</span>
+          </p>
+          <h1 class="hero-title">
+            方寸之间的<br />
+            <span class="accent-text">经典魔术译馆</span>
+          </h1>
+          <p class="hero-desc">
+            专注整理与分享外文经典魔术书籍的中文译本与中英对照插图本。从纸牌手法、银币穿桌到错引与时机理论，忠实保留原版图谱、页码与译注，供同好静心研读。
+          </p>
+          <div class="hero-cta">
+            <a href="#catalog" class="btn btn-primary">
+              <span>浏览馆藏典籍</span>
+              <span class="btn-arrow" aria-hidden="true">↓</span>
+            </a>
+            <button type="button" id="heroOpenFeatured" class="btn btn-secondary">
+              <span>翻阅《斯莱迪尼的魔术》</span>
+            </button>
+          </div>
+          <dl class="hero-stats" id="heroStats" aria-label="馆藏统计">
+            <div class="stat-item">
+              <dt>已收录典籍</dt>
+              <dd id="statBooks">1 部</dd>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <dt>中英对照页数</dt>
+              <dd id="statPages">173 页</dd>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <dt>步骤实拍图谱</dt>
+              <dd id="statPhotos">465 幅</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Subtle Close-Up Table Centerpiece: Fanned Playing Cards + Flippable Milled Silver Coin -->
+        <div class="hero-stage" aria-label="近景魔术桌面交互展示">
+          <div class="table-mat">
+            <div class="mat-frame" aria-hidden="true">
+              <span class="corner-mark tl">♠</span>
+              <span class="corner-mark tr suit-red">♥</span>
+              <span class="corner-mark bl">♣</span>
+              <span class="corner-mark br suit-red">♦</span>
+            </div>
+
+            <!-- Fanned Playing Cards Trio -->
+            <div class="card-fan" role="group" aria-label="魔术门类纸牌">
+              <button type="button" class="playing-card card-left" data-filter-jump="cards" aria-label="筛选纸牌手法典籍">
+                <span class="card-corner top">
+                  <span class="rank">A</span>
+                  <span class="pip">♠</span>
+                </span>
+                <span class="card-center">
+                  <span class="center-pip">♠</span>
+                  <span class="center-caption">纸牌手法</span>
+                </span>
+                <span class="card-corner bottom" aria-hidden="true">
+                  <span class="rank">A</span>
+                  <span class="pip">♠</span>
+                </span>
+              </button>
+
+              <button type="button" class="playing-card card-mid" data-filter-jump="misdirection" aria-label="筛选错引与理论典籍">
+                <span class="card-corner top">
+                  <span class="rank">K</span>
+                  <span class="pip">♣</span>
+                </span>
+                <span class="card-center">
+                  <span class="center-pip">♣</span>
+                  <span class="center-caption">错引时机</span>
+                </span>
+                <span class="card-corner bottom" aria-hidden="true">
+                  <span class="rank">K</span>
+                  <span class="pip">♣</span>
+                </span>
+              </button>
+
+              <button type="button" class="playing-card card-right suit-card-red" data-filter-jump="coins" aria-label="筛选硬币与近景典籍">
+                <span class="card-corner top">
+                  <span class="rank">Q</span>
+                  <span class="pip">♦</span>
+                </span>
+                <span class="card-center">
+                  <span class="center-pip">♦</span>
+                  <span class="center-caption">硬币近景</span>
+                </span>
+                <span class="card-corner bottom" aria-hidden="true">
+                  <span class="rank">Q</span>
+                  <span class="pip">♦</span>
+                </span>
+              </button>
+            </div>
+
+            <!-- Interactive Flippable Milled Silver Coin -->
+            <div class="coin-pedestal">
+              <button type="button" id="silverCoin" class="silver-coin" aria-label="轻触翻转银币，切换经典魔术格言">
+                <span class="coin-inner">
+                  <span class="coin-face coin-front">
+                    <svg viewBox="0 0 120 120" class="coin-svg" aria-hidden="true">
+                      <defs>
+                        <radialGradient id="silverGradFront" cx="35%" cy="30%" r="72%">
+                          <stop offset="0%" stop-color="#F7F5EE" />
+                          <stop offset="45%" stop-color="#D7D2C5" />
+                          <stop offset="82%" stop-color="#A8A191" />
+                          <stop offset="100%" stop-color="#7E7768" />
+                        </radialGradient>
+                      </defs>
+                      <circle cx="60" cy="60" r="57" fill="url(#silverGradFront)" stroke="#F0ECE1" stroke-width="1.5" />
+                      <circle cx="60" cy="60" r="52" fill="none" stroke="#6F685A" stroke-width="1.4" stroke-dasharray="2.2 2.4" />
+                      <circle cx="60" cy="60" r="45" fill="none" stroke="#857E6E" stroke-width="0.9" />
+                      <path d="M60 28 L76 60 L60 92 L44 60 Z" fill="none" stroke="#4D483E" stroke-width="1.6" />
+                      <circle cx="60" cy="60" r="6" fill="none" stroke="#4D483E" stroke-width="1.6" />
+                      <text x="60" y="23" text-anchor="middle" font-size="7.5" letter-spacing="2.2" fill="#4B463C" font-family="Cormorant Garamond, serif" font-weight="700">EX LIBRIS</text>
+                      <text x="60" y="102" text-anchor="middle" font-size="7.2" letter-spacing="1.8" fill="#4B463C" font-family="Cormorant Garamond, serif" font-weight="700">HALF DOLLAR</text>
+                    </svg>
+                  </span>
+                  <span class="coin-face coin-back">
+                    <svg viewBox="0 0 120 120" class="coin-svg" aria-hidden="true">
+                      <defs>
+                        <radialGradient id="silverGradBack" cx="38%" cy="32%" r="72%">
+                          <stop offset="0%" stop-color="#FAF3DF" />
+                          <stop offset="48%" stop-color="#DFC48D" />
+                          <stop offset="84%" stop-color="#B08F52" />
+                          <stop offset="100%" stop-color="#7B6030" />
+                        </radialGradient>
+                      </defs>
+                      <circle cx="60" cy="60" r="57" fill="url(#silverGradBack)" stroke="#F5E4BE" stroke-width="1.5" />
+                      <circle cx="60" cy="60" r="52" fill="none" stroke="#6E5528" stroke-width="1.4" stroke-dasharray="2.2 2.4" />
+                      <circle cx="60" cy="60" r="44" fill="none" stroke="#7A6030" stroke-width="0.9" />
+                      <text x="60" y="53" text-anchor="middle" font-size="14" fill="#423214" font-family="Noto Serif SC, serif" font-weight="700">方寸</text>
+                      <text x="60" y="72" text-anchor="middle" font-size="11" letter-spacing="3" fill="#513D19">♠ ♥ ♣ ♦</text>
+                      <text x="60" y="96" text-anchor="middle" font-size="7" letter-spacing="2" fill="#5A451E" font-family="Cormorant Garamond, serif" font-weight="700">SLEIGHT ARCHIVE</text>
+                    </svg>
+                  </span>
+                </span>
+              </button>
+              <span class="coin-hint">轻触银币 · 翻面换一句格言</span>
+            </div>
+
+            <!-- Live Quote Plaque -->
+            <figure class="table-quote" aria-live="polite">
+              <blockquote id="quoteZh">“少了错引，魔术就根本称不上魔术。”</blockquote>
+              <p class="quote-en" id="quoteEn">Magic without misdirection is simply not Magic.</p>
+              <figcaption id="quoteSource">托尼·斯莱迪尼 · 《斯莱迪尼的魔术》序言</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ornamental Divider -->
+    <div class="suit-divider container" aria-hidden="true">
+      <span class="rule"></span>
+      <span class="pips">♠ &nbsp; ♥ &nbsp; ♣ &nbsp; ♦</span>
+      <span class="rule"></span>
+    </div>
+
+    <!-- Catalog / Bookshelf Section -->
+    <section id="catalog" class="section catalog-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">CATALOGUE · 馆藏书目</p>
+            <h2 class="section-title">翻译典籍书架</h2>
+          </div>
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="搜索书名、作者、章节或术语（如：硬币穿桌、错引）…"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <div class="filter-bar" id="filterBar" role="tablist" aria-label="按魔术门类筛选">
+          <!-- Populated dynamically from data/books.json -->
+        </div>
+
+        <div id="bookGrid" class="book-grid">
+          <!-- Populated dynamically from data/books.json -->
+        </div>
+
+        <div id="emptyState" class="empty-state" hidden>
+          <p class="empty-suit" aria-hidden="true">♠ ♦</p>
+          <p class="empty-title">未找到匹配的典籍或章节</p>
+          <p class="empty-desc">试试换一个关键词，或点击下方按钮回到全部馆藏。</p>
+          <button type="button" id="resetFilterBtn" class="btn btn-secondary">显示全部典籍</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Terminology Index Cards Section -->
+    <section id="lexicon" class="section lexicon-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">LEXICON · 译名手记</p>
+            <h2 class="section-title">近景魔术核心术语卡片</h2>
+          </div>
+          <p class="section-sub">摘自馆藏译本的《对照阅读》译例，统一全站中英译名口径。</p>
+        </div>
+
+        <div id="lexiconGrid" class="lexicon-grid">
+          <!-- Populated dynamically from data/books.json -->
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Archival Notes Section -->
+    <section id="about" class="section about-section">
+      <div class="container">
+        <div class="about-card">
+          <div class="about-col">
+            <p class="section-kicker">COLOPHON · 关于方寸译馆</p>
+            <h2 class="about-title">留住经典魔术书的呼吸与细节</h2>
+            <p class="about-text">
+              经典魔术文献之所以历久弥新，往往不在花哨的机关，而在于对目光、节拍、手指角度与心理停顿的严苛打磨。本站力求以<strong>中英双栏对照</strong>与<strong>原版分解图谱</strong>呈现每一部译作，方便读者在中文流畅阅读的同时随时核对英文原意。
+            </p>
+          </div>
+          <div class="about-col about-meta">
+            <div class="about-pill-group">
+              <div class="about-point">
+                <span class="point-suit" aria-hidden="true">♠</span>
+                <div>
+                  <h3>静态开放结构</h3>
+                  <p>基于纯静态数据驱动，新增译本只需更新一份 <code>data/books.json</code> 清单即可自动上架。</p>
+                </div>
+              </div>
+              <div class="about-point">
+                <span class="point-suit suit-red" aria-hidden="true">♦</span>
+                <div>
+                  <h3>研读与版权声明</h3>
+                  <p id="siteNotice">本站所收录译本均源于个人学习整理，仅供魔术爱好者研习与双语对照参考；原书版权归原作者及原出版方所有。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-zh">方寸译馆</span>
+        <span class="footer-sep">·</span>
+        <span class="footer-en">The Sleight Archive</span>
+      </div>
+      <div class="footer-suits" aria-hidden="true">♠ &nbsp; ♥ &nbsp; ♣ &nbsp; ♦</div>
+      <div class="footer-copy">Hosted on GitHub Pages · 持续更新中</div>
+    </div>
+  </footer>
+
+  <!-- Book Detail & Reading Folio Modal -->
+  <div id="bookModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-sheet">
+      <div class="modal-topbar">
+        <div class="modal-heading">
+          <span class="modal-archive-no" id="modalArchiveNo">NO. 01</span>
+          <h2 id="modalTitle" class="modal-title">斯莱迪尼的魔术</h2>
+          <span id="modalSubtitle" class="modal-subtitle">The Magic of Slydini</span>
+        </div>
+        <div class="modal-top-actions">
+          <a id="modalDownloadPdf" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener">下载完整 PDF</a>
+          <a id="modalReleaseLink" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener">Release 源页</a>
+          <button type="button" id="modalCloseBtn" class="icon-close" aria-label="关闭窗口">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-tabs" role="tablist" aria-label="典籍内容视图">
+        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="overview">版本与下载</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="toc">全书目录</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="glossary">译名术语表</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="excerpt">序言中英试读</button>
+      </div>
+
+      <div class="modal-body" id="modalBody">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./scripts/app.js" defer></script>
+</body>
+</html>
