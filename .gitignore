@@ -4,5 +4,5 @@ Thumbs.db
 .vscode/
 *.log
 
-# Large PDFs (>50 MB) are hosted via GitHub Releases instead of inside Git:
-books/*.pdf
+# Keep raw oversized archival PDFs (>50 MB) local; publish web-optimized PDFs in books/*-web.pdf
+books/the-magic-of-slydini-bilingual.pdf

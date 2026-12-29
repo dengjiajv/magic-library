@@ -40,8 +40,8 @@
     modalArchiveNo: document.getElementById("modalArchiveNo"),
     modalTitle: document.getElementById("modalTitle"),
     modalSubtitle: document.getElementById("modalSubtitle"),
+    modalReadPdf: document.getElementById("modalReadPdf"),
     modalDownloadPdf: document.getElementById("modalDownloadPdf"),
-    modalReleaseLink: document.getElementById("modalReleaseLink"),
     modalCloseBtn: document.getElementById("modalCloseBtn"),
     modalTabs: document.querySelectorAll(".modal-tabs .tab-btn"),
     modalBody: document.getElementById("modalBody"),
@@ -268,13 +268,11 @@
                     <span>目录 · 术语 · 试读</span>
                   </button>
                   <a class="btn btn-secondary" href="${escapeHtml(book.pdfUrl)}" target="_blank" rel="noopener">
-                    <span>下载完整 PDF</span>
+                    <span>在线阅读 PDF</span>
                   </a>
-                  ${
-                    book.releaseUrl
-                      ? `<a class="btn btn-ghost" href="${escapeHtml(book.releaseUrl)}" target="_blank" rel="noopener"><span>Release 源页</span></a>`
-                      : ""
-                  }
+                  <a class="btn btn-ghost" href="${escapeHtml(book.pdfUrl)}" download="${escapeHtml(book.downloadName)}">
+                    <span>下载 PDF</span>
+                  </a>
                 </div>
               </div>
             </div>
@@ -354,13 +352,9 @@
     els.modalArchiveNo.textContent = book.archiveNo || "ARCHIVE";
     els.modalTitle.textContent = book.titleZh;
     els.modalSubtitle.textContent = book.titleEn;
+    els.modalReadPdf.href = book.pdfUrl;
     els.modalDownloadPdf.href = book.pdfUrl;
-    if (book.releaseUrl) {
-      els.modalReleaseLink.href = book.releaseUrl;
-      els.modalReleaseLink.hidden = false;
-    } else {
-      els.modalReleaseLink.hidden = true;
-    }
+    els.modalDownloadPdf.setAttribute("download", book.downloadName || `${book.titleZh}.pdf`);
 
     els.modal.hidden = false;
     document.body.style.overflow = "hidden";
@@ -512,8 +506,8 @@
           ${paras}
         </div>
         <div class="excerpt-footer">
-          <p>以上为《序言》节选；完整 ${escapeHtml(book.pages)} 页与 ${escapeHtml(book.photos)} 幅分解实拍图请下载原版 PDF。</p>
-          <a class="btn btn-primary btn-sm" href="${escapeHtml(book.pdfUrl)}" target="_blank" rel="noopener">下载完整 PDF（${escapeHtml(book.fileSize)}）</a>
+          <p>以上为《序言》节选；完整 ${escapeHtml(book.pages)} 页与 ${escapeHtml(book.photos)} 幅分解实拍图可直接在线阅读或下载 PDF。</p>
+          <a class="btn btn-primary btn-sm" href="${escapeHtml(book.pdfUrl)}" target="_blank" rel="noopener">在线阅读完整 PDF（${escapeHtml(book.fileSize)}）</a>
         </div>
       `;
 
