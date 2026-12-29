@@ -265,6 +265,31 @@
             </div>
           `;
 
+        const actionsHtml =
+          book.volumes && book.volumes.length >= 2
+            ? `
+              <button type="button" class="btn btn-primary" data-open-book="${escapeHtml(book.id)}">
+                <span>${isFeaturedCard ? "目录 · 术语 · 试读" : "目录与详情"}</span>
+              </button>
+              <a class="btn btn-secondary" href="${escapeHtml(book.volumes[0].pdfUrl)}" target="_blank" rel="noopener">
+                <span>在线读${escapeHtml(book.volumes[0].shortLabel)}</span>
+              </a>
+              <a class="btn btn-ghost" href="${escapeHtml(book.volumes[1].pdfUrl)}" target="_blank" rel="noopener">
+                <span>在线读${escapeHtml(book.volumes[1].shortLabel)}</span>
+              </a>
+            `
+            : `
+              <button type="button" class="btn btn-primary" data-open-book="${escapeHtml(book.id)}">
+                <span>${isFeaturedCard ? "目录 · 术语 · 试读" : "目录与详情"}</span>
+              </button>
+              <a class="btn btn-secondary" href="${escapeHtml(book.pdfUrl)}" target="_blank" rel="noopener">
+                <span>在线阅读</span>
+              </a>
+              <a class="btn btn-ghost" href="${escapeHtml(book.pdfUrl)}" download="${escapeHtml(book.downloadName)}">
+                <span>下载</span>
+              </a>
+            `;
+
         return `
           <article class="book-card ${isFeaturedCard ? "is-featured" : ""}" data-book-id="${escapeHtml(book.id)}">
             <div class="book-cover-col">
@@ -292,15 +317,7 @@
                 </div>
 
                 <div class="book-actions">
-                  <button type="button" class="btn btn-primary" data-open-book="${escapeHtml(book.id)}">
-                    <span>${isFeaturedCard ? "目录 · 术语 · 试读" : "目录与详情"}</span>
-                  </button>
-                  <a class="btn btn-secondary" href="${escapeHtml(book.pdfUrl)}" target="_blank" rel="noopener">
-                    <span>在线阅读</span>
-                  </a>
-                  <a class="btn btn-ghost" href="${escapeHtml(book.pdfUrl)}" download="${escapeHtml(book.downloadName)}">
-                    <span>下载</span>
-                  </a>
+                  ${actionsHtml}
                 </div>
               </div>
             </div>
@@ -381,9 +398,23 @@
     els.modalArchiveNo.textContent = book.archiveNo || "ARCHIVE";
     els.modalTitle.textContent = book.titleZh;
     els.modalSubtitle.textContent = book.titleEn;
-    els.modalReadPdf.href = book.pdfUrl;
-    els.modalDownloadPdf.href = book.pdfUrl;
-    els.modalDownloadPdf.setAttribute("download", book.downloadName || `${book.titleZh}.pdf`);
+    if (book.volumes && book.volumes.length >= 2) {
+      els.modalReadPdf.href = book.volumes[0].pdfUrl;
+      els.modalReadPdf.textContent = `阅读${book.volumes[0].shortLabel}`;
+      els.modalDownloadPdf.href = book.volumes[1].pdfUrl;
+      els.modalDownloadPdf.removeAttribute("download");
+      els.modalDownloadPdf.setAttribute("target", "_blank");
+      els.modalDownloadPdf.setAttribute("rel", "noopener");
+      els.modalDownloadPdf.textContent = `阅读${book.volumes[1].shortLabel}`;
+    } else {
+      els.modalReadPdf.href = book.pdfUrl;
+      els.modalReadPdf.textContent = "在线阅读 PDF";
+      els.modalDownloadPdf.href = book.pdfUrl;
+      els.modalDownloadPdf.removeAttribute("target");
+      els.modalDownloadPdf.removeAttribute("rel");
+      els.modalDownloadPdf.setAttribute("download", book.downloadName || `${book.titleZh}.pdf`);
+      els.modalDownloadPdf.textContent = "下载 PDF";
+    }
 
     if (els.tabGlossaryBtn) {
       els.tabGlossaryBtn.hidden = !(book.glossary && book.glossary.length > 0);
@@ -438,6 +469,33 @@
         `
         : "";
 
+      const volumesHtml =
+        book.volumes && book.volumes.length
+          ? `
+            <div class="detail-block">
+              <h3>分册阅读与下载（无损拆册，全面兼容全球与国内镜像 CDN）</h3>
+              <div class="volume-list">
+                ${book.volumes
+                  .map(
+                    (v) => `
+                    <div class="volume-card">
+                      <div class="volume-head">
+                        <span class="volume-title">${escapeHtml(v.label)}</span>
+                        <span class="volume-size">${escapeHtml(v.fileSize)}</span>
+                      </div>
+                      <div class="volume-actions">
+                        <a class="btn btn-primary btn-sm" href="${escapeHtml(v.pdfUrl)}" target="_blank" rel="noopener">在线阅读</a>
+                        <a class="btn btn-secondary btn-sm" href="${escapeHtml(v.pdfUrl)}" download="${escapeHtml(v.downloadName)}">下载 PDF</a>
+                      </div>
+                    </div>
+                  `
+                  )
+                  .join("")}
+              </div>
+            </div>
+          `
+          : "";
+
       els.modalBody.innerHTML = `
         <div class="overview-grid">
           <img class="overview-cover" src="${escapeHtml(book.cover)}" alt="${escapeHtml(book.titleZh)} 封面" />
@@ -446,6 +504,7 @@
               <h3>内容提要</h3>
               <p>${escapeHtml(book.summary)}</p>
             </div>
+            ${volumesHtml}
             ${revHtml}
             <div class="detail-block">
               <h3>对照阅读与校订说明</h3>
@@ -487,10 +546,20 @@
     if (state.activeTab === "toc") {
       const rows = (book.chapters || [])
         .map((ch) => {
-          const pageHref = `${book.pdfUrl}#page=${encodeURIComponent(ch.bookPage || 1)}`;
-          const pageText = ch.origPage
+          let pageHref = `${book.pdfUrl}#page=${encodeURIComponent(ch.bookPage || 1)}`;
+          let pageText = ch.origPage
             ? `原书 p.${escapeHtml(ch.origPage)} · <strong>本版 p.${escapeHtml(ch.bookPage)}</strong>`
             : `<strong>PDF p.${escapeHtml(ch.bookPage)} ↗</strong>`;
+
+          if (book.volumes && book.volumes.length) {
+            const p = Number(ch.bookPage || 1);
+            const vol =
+              book.volumes.find((v) => p >= v.startPage && p <= v.endPage) || book.volumes[0];
+            const localPage = p - vol.startPage + 1;
+            pageHref = `${vol.pdfUrl}#page=${encodeURIComponent(localPage)}`;
+            pageText = `<strong>${escapeHtml(vol.shortLabel)} p.${escapeHtml(localPage)} ↗</strong>`;
+          }
+
           return `
             <a class="toc-row toc-row-link" href="${escapeHtml(pageHref)}" target="_blank" rel="noopener">
               <div class="toc-no">${escapeHtml(ch.no)}</div>

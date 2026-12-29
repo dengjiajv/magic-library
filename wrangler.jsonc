@@ -1,0 +1,14 @@
+{
+  // Cloudflare Workers Static Assets configuration for 方寸译馆 · The Sleight Archive
+  "name": "magic-library",
+  "compatibility_date": "2026-12-29",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": "./"
+  }
+}

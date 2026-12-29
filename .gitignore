@@ -4,6 +4,7 @@ Thumbs.db
 .vscode/
 *.log
 
-# Local checkpoints & raw oversized archival PDFs (>50 MB)
+# Local checkpoints & raw oversized archival PDFs (>25 MiB)
 checkpoints/
 books/the-magic-of-slydini-bilingual.pdf
+books/10-the-berglas-effects-revised-web.pdf

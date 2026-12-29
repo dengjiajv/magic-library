@@ -1,0 +1,9 @@
+.git
+.gitignore
+.nojekyll
+.assetsignore
+wrangler.jsonc
+README.md
+checkpoints/
+books/the-magic-of-slydini-bilingual.pdf
+books/10-the-berglas-effects-revised-web.pdf

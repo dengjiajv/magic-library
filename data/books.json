@@ -423,12 +423,12 @@
                       "master":  "大卫·巴格拉斯（David Berglas）",
                       "provenance":  "Richard Kaufman 原著 · 本版为中英双栏对照校订版（网页精简 PDF，保留 400 页完整书签与右栏矢量中文）",
                       "cover":  "./assets/covers/berglas-effects.jpg",
-                      "pdfUrl":  "./books/10-the-berglas-effects-revised-web.pdf",
-                      "downloadName":  "10 巴格拉斯效应 · 中英对照校订版.pdf",
-                      "format":  "PDF · 双栏对照校订版（网页精简）",
-                      "fileSize":  "32.20 MB",
-                      "fileBytes":  33760569,
-                      "sha256":  "e481b8b6360576b3eee0ee4fcf129c4fb2a8c468c3025ac5f74722facb0b1e12",
+                      "pdfUrl":  "./books/10-the-berglas-effects-revised-vol1.pdf",
+                      "downloadName":  "10 巴格拉斯效应 · 中英对照校订版（上册）.pdf",
+                      "format":  "PDF · 双栏对照校订版（上/下两册）",
+                      "fileSize":  "上 16.4 / 下 16.6 MB",
+                      "fileBytes":  34670367,
+                      "sha256":  "上册 6999d5b1b40a18b289584ef4ad57ed8e0588e76a83e0f40efbfbcf400a7d139c | 下册 656fd51235cbd04de7ca92851735ce6b7f6ad25cd307e5ccc929036be834109b",
                       "pages":  400,
                       "chaptersCount":  123,
                       "updatedAt":  "2026-12-30",
@@ -446,7 +446,7 @@
                                 ],
                       "featured":  false,
                       "summary":  "传奇魔术大师大卫·巴格拉斯一生最重要的秘密总集，由理查德·考夫曼历时多年整理撰写，含胡安·塔马里斯推荐序。全书详述「任选一牌任选一数（ACAAN）」核心心法、推扇想牌、巴格拉斯双提卸牌、桥位切牌与 54 张完整牌序体系。本版为中英对照校订版，逐项核算了原书牌序表与算例出入并附 20 余条实战校注。",
-                      "editionNotes":  "本轮原文复校 87 页、沿用前版修订 64 页、机辅校订 240 页、原图/留白 9 页（共 400 页，123 条 PDF 书签）。左栏保留原书页面与图解，右栏为可搜索的简体中文；棕色文字用于校注与算例核对，重点复核了四张 54 项牌序表、方块 8 十二种报数路径以及第 258/324/341/344/358 页的原书排印出入。",
+                      "editionNotes":  "全书共 400 页（本轮原文复校 87 页、前版修订 64 页、机辅校订 240 页、原图/留白 9 页，123 条书签）。为适配全球及国内 CDN 单文件 25 MiB 加速限制并提升在线翻页速度，按原书第 200 页自然留白处无损分为上册（第 1–200 页）与下册（第 201–400 页）；在「全书目录」中点击任意章节会自动跳转至对应分册页码。",
                       "copyrightNote":  "本中英对照校订版仅用于魔术同好个人研读与双语对照学习，原书版权归 Richard Kaufman 及 David Berglas 所有。",
                       "revisionStats":  {
                                             "manual":  87,
@@ -1386,7 +1386,31 @@
                                                              "en":  ""
                                                          }
                                                      ]
-                                  }
+                                  },
+                      "volumes":  [
+                                      {
+                                          "label":  "上册（第 1–200 页）",
+                                          "shortLabel":  "上册",
+                                          "startPage":  1,
+                                          "endPage":  200,
+                                          "pdfUrl":  "./books/10-the-berglas-effects-revised-vol1.pdf",
+                                          "downloadName":  "10 巴格拉斯效应 · 中英对照校订版（上册 p1-200）.pdf",
+                                          "fileSize":  "16.44 MB",
+                                          "fileBytes":  17235875,
+                                          "sha256":  "6999d5b1b40a18b289584ef4ad57ed8e0588e76a83e0f40efbfbcf400a7d139c"
+                                      },
+                                      {
+                                          "label":  "下册（第 201–400 页）",
+                                          "shortLabel":  "下册",
+                                          "startPage":  201,
+                                          "endPage":  400,
+                                          "pdfUrl":  "./books/10-the-berglas-effects-revised-vol2.pdf",
+                                          "downloadName":  "10 巴格拉斯效应 · 中英对照校订版（下册 p201-400）.pdf",
+                                          "fileSize":  "16.63 MB",
+                                          "fileBytes":  17434492,
+                                          "sha256":  "656fd51235cbd04de7ca92851735ce6b7f6ad25cd307e5ccc929036be834109b"
+                                      }
+                                  ]
                   },
                   {
                       "id":  "prism",

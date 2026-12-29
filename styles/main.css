@@ -30,10 +30,10 @@
   --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.34);
   --spotlight: radial-gradient(68% 48% at 50% 0%, rgba(28, 68, 53, 0.55) 0%, rgba(12, 20, 17, 0) 100%);
 
-  --font-serif: "Noto Serif SC", "Cormorant Garamond", "Songti SC", "STSong", Georgia, serif;
-  --font-sans: "Noto Sans SC", "Inter", -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
-  --font-display-en: "Cormorant Garamond", Georgia, serif;
-  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  --font-serif: "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", Georgia, "Times New Roman", serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display-en: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", Consolas, "SFMono-Regular", Menlo, monospace;
 
   --radius-sm: 6px;
   --radius-md: 12px;
@@ -952,6 +952,55 @@ button:focus:not(:focus-visible) {
   font-size: 0.92rem;
   color: var(--gold);
   margin-top: 2px;
+}
+
+.volume-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.65rem;
+}
+
+.volume-card {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.volume-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.volume-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--text);
+}
+
+.volume-size {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--gold);
+}
+
+.volume-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .volume-list {
+    grid-template-columns: 1fr;
+  }
 }
 
 .toc-row-link {
