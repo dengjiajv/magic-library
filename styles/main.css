@@ -802,8 +802,8 @@ button:focus:not(:focus-visible) {
   font-size: 0.84rem;
 }
 
-.filter-chip[data-category="coins"] .chip-suit,
-.filter-chip[data-category="parlor"] .chip-suit {
+.filter-chip[data-category="mentalism"] .chip-suit,
+.filter-chip[data-category="closeup"] .chip-suit {
   color: var(--crimson);
 }
 
@@ -861,9 +861,114 @@ button:focus:not(:focus-visible) {
 }
 
 .book-grid.is-multi .book-card:not(.is-featured) {
-  grid-template-columns: 170px 1fr;
-  gap: 1.5rem;
-  padding: 1.5rem;
+  grid-template-columns: 146px 1fr;
+  gap: 1.35rem;
+  padding: 1.4rem;
+}
+
+.book-grid.is-multi .book-card:not(.is-featured) .book-title-zh {
+  font-size: 1.24rem;
+}
+
+.book-grid.is-multi .book-card:not(.is-featured) .book-title-en {
+  font-size: 0.98rem;
+  margin-bottom: 0.45rem;
+}
+
+.book-grid.is-multi .book-card:not(.is-featured) .book-author {
+  font-size: 0.8rem;
+  margin-bottom: 0.65rem;
+}
+
+.book-grid.is-multi .book-card:not(.is-featured) .book-summary {
+  font-size: 0.85rem;
+  line-height: 1.65;
+  margin-bottom: 0.95rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.book-grid.is-multi .book-card:not(.is-featured) .book-specs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0.62rem 0.78rem;
+  margin-bottom: 1rem;
+  gap: 0.45rem;
+}
+
+.book-grid.is-multi .book-card:not(.is-featured) .book-actions .btn {
+  padding: 0.5rem 0.85rem;
+  font-size: 0.82rem;
+}
+
+.edition-badge.tier-draft {
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  border-color: var(--border);
+}
+
+.edition-badge.tier-revised {
+  background: var(--gold-soft);
+  color: var(--gold);
+  border-color: var(--border-strong);
+}
+
+.edition-badge.tier-curated {
+  background: rgba(45, 134, 102, 0.16);
+  color: #6ad3aa;
+  border-color: rgba(106, 211, 170, 0.34);
+}
+
+[data-theme="ivory"] .edition-badge.tier-curated {
+  background: rgba(23, 88, 66, 0.1);
+  color: #165e46;
+  border-color: rgba(23, 88, 66, 0.28);
+}
+
+.revision-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+.rev-pill {
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+
+.rev-pill span {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.rev-pill strong {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: var(--gold);
+  margin-top: 2px;
+}
+
+.toc-row-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.toc-row-link:hover .toc-zh {
+  color: var(--gold);
+}
+
+.bilingual-list[data-lang="zh-only"] .bilingual-row {
+  grid-template-columns: 1fr;
+}
+
+.bilingual-list[data-lang="zh-only"] .para-en {
+  display: none;
 }
 
 .book-grid.is-multi .book-card.is-featured {

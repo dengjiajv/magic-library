@@ -44,6 +44,7 @@
     modalDownloadPdf: document.getElementById("modalDownloadPdf"),
     modalCloseBtn: document.getElementById("modalCloseBtn"),
     modalTabs: document.querySelectorAll(".modal-tabs .tab-btn"),
+    tabGlossaryBtn: document.getElementById("tabGlossaryBtn"),
     modalBody: document.getElementById("modalBody"),
     toast: document.getElementById("toast")
   };
@@ -116,8 +117,11 @@
     });
 
     els.heroOpenFeatured.addEventListener("click", () => {
-      const featured = (state.data?.books || []).find((b) => b.featured) || state.data?.books?.[0];
-      if (featured) openBookModal(featured, "overview");
+      const books = state.data?.books || [];
+      if (!books.length) return;
+      const pick = books[Math.floor(Math.random() * books.length)];
+      openBookModal(pick, "overview");
+      showToast(`已为你抽中：${pick.archiveNo}《${pick.titleZh}》`);
     });
   }
 
@@ -138,11 +142,11 @@
   function renderStats() {
     const books = state.data.books || [];
     const totalPages = books.reduce((sum, b) => sum + (b.pages || 0), 0);
-    const totalPhotos = books.reduce((sum, b) => sum + (b.photos || 0), 0);
+    const totalChapters = books.reduce((sum, b) => sum + ((b.chapters || []).length || b.chaptersCount || 0), 0);
 
     els.statBooks.textContent = `${books.length} 部`;
-    els.statPages.textContent = `${totalPages} 页`;
-    els.statPhotos.textContent = `${totalPhotos} 幅`;
+    els.statPages.textContent = `${totalPages.toLocaleString("en-US")} 页`;
+    els.statPhotos.textContent = `${totalChapters} 条`;
 
     if (state.data.site?.notice) {
       els.siteNotice.textContent = state.data.site.notice;
@@ -179,7 +183,9 @@
   }
 
   function matchesBook(book, query, category) {
-    if (category !== "all" && !(book.categories || []).includes(category)) {
+    if (category === "revised_only") {
+      if (book.qualityTier !== "revised" && book.qualityTier !== "curated") return false;
+    } else if (category !== "all" && !(book.categories || []).includes(category)) {
       return false;
     }
     if (!query) return true;
@@ -217,13 +223,50 @@
 
     const cardsHtml = books
       .map((book) => {
+        const isFeaturedCard = Boolean(book.featured && state.activeCategory === "all" && !state.searchQuery);
+        const tierClass = book.qualityTier ? `tier-${book.qualityTier}` : "tier-curated";
         const propsHtml = (book.props || [])
-          .slice(0, 6)
+          .slice(0, isFeaturedCard ? 6 : 3)
           .map((p) => `<span class="prop-pill">${escapeHtml(p)}</span>`)
           .join("");
+        const chCount = (book.chapters || []).length || book.chaptersCount || 0;
+
+        const specsHtml = isFeaturedCard
+          ? `
+            <div class="spec-cell">
+              <span class="spec-label">中英对照</span>
+              <span class="spec-val">${escapeHtml(book.pages)} 页</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-label">章节书签</span>
+              <span class="spec-val">${escapeHtml(chCount)} 篇</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-label">分解实拍</span>
+              <span class="spec-val">${escapeHtml(book.photos || "双栏原图")} ${book.photos ? "幅" : ""}</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-label">PDF 体积</span>
+              <span class="spec-val">${escapeHtml(book.fileSize)}</span>
+            </div>
+          `
+          : `
+            <div class="spec-cell">
+              <span class="spec-label">总页数</span>
+              <span class="spec-val">${escapeHtml(book.pages)} 页</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-label">书签目录</span>
+              <span class="spec-val">${escapeHtml(chCount)} 条</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-label">PDF 体积</span>
+              <span class="spec-val">${escapeHtml(book.fileSize)}</span>
+            </div>
+          `;
 
         return `
-          <article class="book-card ${book.featured ? "is-featured" : ""}" data-book-id="${escapeHtml(book.id)}">
+          <article class="book-card ${isFeaturedCard ? "is-featured" : ""}" data-book-id="${escapeHtml(book.id)}">
             <div class="book-cover-col">
               <div class="book-cover-frame" data-open-book="${escapeHtml(book.id)}" role="button" tabindex="0" aria-label="查看《${escapeHtml(book.titleZh)}》详情">
                 <span class="cover-ribbon">${escapeHtml(book.archiveNo)}</span>
@@ -234,44 +277,29 @@
             <div class="book-info-col">
               <div>
                 <div class="book-meta-top">
-                  <span class="edition-badge">${escapeHtml(book.primarySuit || "♠")} ${escapeHtml(book.edition)}</span>
+                  <span class="edition-badge ${escapeHtml(tierClass)}">${escapeHtml(book.primarySuit || "♠")} ${escapeHtml(book.edition)}</span>
                   ${propsHtml}
                 </div>
                 <h3 class="book-title-zh" data-open-book="${escapeHtml(book.id)}">${escapeHtml(book.titleZh)}</h3>
                 <p class="book-title-en">${escapeHtml(book.titleEn)}</p>
-                <p class="book-author">${escapeHtml(book.author)} · 收录日期 ${escapeHtml(book.updatedAt)}</p>
+                <p class="book-author">${escapeHtml(book.author)}</p>
                 <p class="book-summary">${escapeHtml(book.summary)}</p>
               </div>
 
               <div>
                 <div class="book-specs">
-                  <div class="spec-cell">
-                    <span class="spec-label">中英对照</span>
-                    <span class="spec-val">${escapeHtml(book.pages)} 页</span>
-                  </div>
-                  <div class="spec-cell">
-                    <span class="spec-label">章节篇目</span>
-                    <span class="spec-val">序 + ${escapeHtml(book.chaptersCount)} 章</span>
-                  </div>
-                  <div class="spec-cell">
-                    <span class="spec-label">分解实拍</span>
-                    <span class="spec-val">${escapeHtml(book.photos)} 幅</span>
-                  </div>
-                  <div class="spec-cell">
-                    <span class="spec-label">PDF 体积</span>
-                    <span class="spec-val">${escapeHtml(book.fileSize)}</span>
-                  </div>
+                  ${specsHtml}
                 </div>
 
                 <div class="book-actions">
                   <button type="button" class="btn btn-primary" data-open-book="${escapeHtml(book.id)}">
-                    <span>目录 · 术语 · 试读</span>
+                    <span>${isFeaturedCard ? "目录 · 术语 · 试读" : "目录与详情"}</span>
                   </button>
                   <a class="btn btn-secondary" href="${escapeHtml(book.pdfUrl)}" target="_blank" rel="noopener">
-                    <span>在线阅读 PDF</span>
+                    <span>在线阅读</span>
                   </a>
                   <a class="btn btn-ghost" href="${escapeHtml(book.pdfUrl)}" download="${escapeHtml(book.downloadName)}">
-                    <span>下载 PDF</span>
+                    <span>下载</span>
                   </a>
                 </div>
               </div>
@@ -321,9 +349,10 @@
      Homepage Lexicon Cards (First 6 Core Terms)
      ------------------------------------------------------------------------ */
   function renderLexicon() {
-    const terms = (state.data.books || [])
-      .flatMap((b) => b.glossary || [])
-      .slice(0, 6);
+    const terms =
+      state.data.lexicon && state.data.lexicon.length
+        ? state.data.lexicon
+        : (state.data.books || []).flatMap((b) => b.glossary || []).slice(0, 12);
 
     els.lexiconGrid.innerHTML = terms
       .map((term) => {
@@ -355,6 +384,10 @@
     els.modalReadPdf.href = book.pdfUrl;
     els.modalDownloadPdf.href = book.pdfUrl;
     els.modalDownloadPdf.setAttribute("download", book.downloadName || `${book.titleZh}.pdf`);
+
+    if (els.tabGlossaryBtn) {
+      els.tabGlossaryBtn.hidden = !(book.glossary && book.glossary.length > 0);
+    }
 
     els.modal.hidden = false;
     document.body.style.overflow = "hidden";
@@ -390,6 +423,21 @@
     if (!book) return;
 
     if (state.activeTab === "overview") {
+      const rev = book.revisionStats;
+      const revHtml = rev
+        ? `
+          <div class="detail-block">
+            <h3>校订覆盖范围（共 ${escapeHtml(book.pages)} 页 · ${escapeHtml(rev.bookmarks)} 条书签）</h3>
+            <div class="revision-grid">
+              <div class="rev-pill"><span>本轮原文复校</span><strong>${escapeHtml(rev.manual)} 页</strong></div>
+              <div class="rev-pill"><span>沿用前版修订</span><strong>${escapeHtml(rev.prev)} 页</strong></div>
+              <div class="rev-pill"><span>机辅校订</span><strong>${escapeHtml(rev.assisted)} 页</strong></div>
+              <div class="rev-pill"><span>原图 / 留白</span><strong>${escapeHtml(rev.plates)} 页</strong></div>
+            </div>
+          </div>
+        `
+        : "";
+
       els.modalBody.innerHTML = `
         <div class="overview-grid">
           <img class="overview-cover" src="${escapeHtml(book.cover)}" alt="${escapeHtml(book.titleZh)} 封面" />
@@ -398,8 +446,9 @@
               <h3>内容提要</h3>
               <p>${escapeHtml(book.summary)}</p>
             </div>
+            ${revHtml}
             <div class="detail-block">
-              <h3>对照阅读与排印说明</h3>
+              <h3>对照阅读与校订说明</h3>
               <p>${escapeHtml(book.editionNotes)}</p>
             </div>
             <div class="detail-block">
@@ -437,19 +486,23 @@
 
     if (state.activeTab === "toc") {
       const rows = (book.chapters || [])
-        .map(
-          (ch) => `
-          <div class="toc-row">
-            <div class="toc-no">${escapeHtml(ch.no)}</div>
-            <div class="toc-titles">
-              <div class="toc-zh">${escapeHtml(ch.zh)}</div>
-              <div class="toc-en">${escapeHtml(ch.en)}</div>
-            </div>
-            <span class="toc-tag">${escapeHtml(ch.tag)}</span>
-            <div class="toc-pages">原书 p.${escapeHtml(ch.origPage)} · <strong>本版 p.${escapeHtml(ch.bookPage)}</strong></div>
-          </div>
-        `
-        )
+        .map((ch) => {
+          const pageHref = `${book.pdfUrl}#page=${encodeURIComponent(ch.bookPage || 1)}`;
+          const pageText = ch.origPage
+            ? `原书 p.${escapeHtml(ch.origPage)} · <strong>本版 p.${escapeHtml(ch.bookPage)}</strong>`
+            : `<strong>PDF p.${escapeHtml(ch.bookPage)} ↗</strong>`;
+          return `
+            <a class="toc-row toc-row-link" href="${escapeHtml(pageHref)}" target="_blank" rel="noopener">
+              <div class="toc-no">${escapeHtml(ch.no)}</div>
+              <div class="toc-titles">
+                <div class="toc-zh">${escapeHtml(ch.zh)}</div>
+                ${ch.en ? `<div class="toc-en">${escapeHtml(ch.en)}</div>` : ""}
+              </div>
+              <span class="toc-tag">${escapeHtml(ch.tag)}</span>
+              <div class="toc-pages">${pageText}</div>
+            </a>
+          `;
+        })
         .join("");
 
       els.modalBody.innerHTML = `<div class="toc-list">${rows}</div>`;
@@ -479,16 +532,28 @@
 
     if (state.activeTab === "excerpt") {
       const ex = book.excerpt;
+      const hasEnglish = (ex?.paragraphs || []).some((p) => p.en && p.en.trim().length > 0);
+      const effectiveMode = hasEnglish ? state.excerptLang : "zh-only";
       const paras = (ex?.paragraphs || [])
         .map(
           (p) => `
           <div class="bilingual-row">
             <p class="para-zh">${escapeHtml(p.zh)}</p>
-            <p class="para-en">${escapeHtml(p.en)}</p>
+            ${p.en ? `<p class="para-en">${escapeHtml(p.en)}</p>` : ""}
           </div>
         `
         )
         .join("");
+
+      const langSwitchHtml = hasEnglish
+        ? `
+          <div class="lang-switch" role="group" aria-label="试读语言模式">
+            <button type="button" class="lang-btn ${state.excerptLang === "both" ? "is-active" : ""}" data-lang-mode="both">中英对照</button>
+            <button type="button" class="lang-btn ${state.excerptLang === "zh" ? "is-active" : ""}" data-lang-mode="zh">仅中文</button>
+            <button type="button" class="lang-btn ${state.excerptLang === "en" ? "is-active" : ""}" data-lang-mode="en">English</button>
+          </div>
+        `
+        : "";
 
       els.modalBody.innerHTML = `
         <div class="excerpt-toolbar">
@@ -496,17 +561,13 @@
             <h3>${escapeHtml(ex?.titleZh || "正文试读")}</h3>
             <p>${escapeHtml(ex?.titleEn || "")} · ${escapeHtml(ex?.pageNote || "")}</p>
           </div>
-          <div class="lang-switch" role="group" aria-label="试读语言模式">
-            <button type="button" class="lang-btn ${state.excerptLang === "both" ? "is-active" : ""}" data-lang-mode="both">中英对照</button>
-            <button type="button" class="lang-btn ${state.excerptLang === "zh" ? "is-active" : ""}" data-lang-mode="zh">仅中文</button>
-            <button type="button" class="lang-btn ${state.excerptLang === "en" ? "is-active" : ""}" data-lang-mode="en">English</button>
-          </div>
+          ${langSwitchHtml}
         </div>
-        <div class="bilingual-list" id="bilingualList" data-lang="${escapeHtml(state.excerptLang)}">
+        <div class="bilingual-list" id="bilingualList" data-lang="${escapeHtml(effectiveMode)}">
           ${paras}
         </div>
         <div class="excerpt-footer">
-          <p>以上为《序言》节选；完整 ${escapeHtml(book.pages)} 页与 ${escapeHtml(book.photos)} 幅分解实拍图可直接在线阅读或下载 PDF。</p>
+          <p>以上为开篇节选；完整 ${escapeHtml(book.pages)} 页中英双栏对照与原版插图请在线阅读或下载 PDF。</p>
           <a class="btn btn-primary btn-sm" href="${escapeHtml(book.pdfUrl)}" target="_blank" rel="noopener">在线阅读完整 PDF（${escapeHtml(book.fileSize)}）</a>
         </div>
       `;

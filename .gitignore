@@ -4,5 +4,6 @@ Thumbs.db
 .vscode/
 *.log
 
-# Keep raw oversized archival PDFs (>50 MB) local; publish web-optimized PDFs in books/*-web.pdf
+# Local checkpoints & raw oversized archival PDFs (>50 MB)
+checkpoints/
 books/the-magic-of-slydini-bilingual.pdf

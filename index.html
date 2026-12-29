@@ -53,39 +53,39 @@
         <div class="hero-copy">
           <p class="eyebrow">
             <span class="suit" aria-hidden="true">♠</span>
-            <span>近景与经典魔术典籍中文译本</span>
-            <span class="suit suit-red" aria-hidden="true">♦</span>
+            <span>近景、纸牌与心灵魔术典籍中英译馆</span>
+            <span class="suit suit-red" aria-hidden="true">♥</span>
           </p>
           <h1 class="hero-title">
             方寸之间的<br />
             <span class="accent-text">经典魔术译馆</span>
           </h1>
           <p class="hero-desc">
-            专注整理与分享外文经典魔术书籍的中文译本与中英对照插图本。从纸牌手法、银币穿桌到错引与时机理论，忠实保留原版图谱、页码与译注，供同好静心研读。
+            专注整理与分享外文经典魔术书籍的精校中文译本与中英双栏对照本——从斯莱迪尼近景错引、巴格拉斯纸牌体系到马克斯·梅文与鲍勃·卡西迪的心灵经典，保留原版图谱、页码与校注。
           </p>
           <div class="hero-cta">
             <a href="#catalog" class="btn btn-primary">
-              <span>浏览馆藏典籍</span>
+              <span>浏览全部馆藏</span>
               <span class="btn-arrow" aria-hidden="true">↓</span>
             </a>
             <button type="button" id="heroOpenFeatured" class="btn btn-secondary">
-              <span>翻阅《斯莱迪尼的魔术》</span>
+              <span>随机抽阅一册 ♠</span>
             </button>
           </div>
           <dl class="hero-stats" id="heroStats" aria-label="馆藏统计">
             <div class="stat-item">
               <dt>已收录典籍</dt>
-              <dd id="statBooks">1 部</dd>
+              <dd id="statBooks">12 部</dd>
             </div>
             <div class="stat-divider" aria-hidden="true"></div>
             <div class="stat-item">
               <dt>中英对照页数</dt>
-              <dd id="statPages">173 页</dd>
+              <dd id="statPages">1,487 页</dd>
             </div>
             <div class="stat-divider" aria-hidden="true"></div>
             <div class="stat-item">
-              <dt>步骤实拍图谱</dt>
-              <dd id="statPhotos">465 幅</dd>
+              <dt>章节与书签</dt>
+              <dd id="statPhotos">500+ 条</dd>
             </div>
           </dl>
         </div>
@@ -102,7 +102,7 @@
 
             <!-- Fanned Playing Cards Trio -->
             <div class="card-fan" role="group" aria-label="魔术门类纸牌">
-              <button type="button" class="playing-card card-left" data-filter-jump="cards" aria-label="筛选纸牌手法典籍">
+              <button type="button" class="playing-card card-left" data-filter-jump="cards" aria-label="筛选纸牌与巴格拉斯典籍">
                 <span class="card-corner top">
                   <span class="rank">A</span>
                   <span class="pip">♠</span>
@@ -117,14 +117,14 @@
                 </span>
               </button>
 
-              <button type="button" class="playing-card card-mid" data-filter-jump="misdirection" aria-label="筛选错引与理论典籍">
+              <button type="button" class="playing-card card-mid" data-filter-jump="theory" aria-label="筛选错引与理论典籍">
                 <span class="card-corner top">
                   <span class="rank">K</span>
                   <span class="pip">♣</span>
                 </span>
                 <span class="card-center">
                   <span class="center-pip">♣</span>
-                  <span class="center-caption">错引时机</span>
+                  <span class="center-caption">错引理论</span>
                 </span>
                 <span class="card-corner bottom" aria-hidden="true">
                   <span class="rank">K</span>
@@ -132,18 +132,18 @@
                 </span>
               </button>
 
-              <button type="button" class="playing-card card-right suit-card-red" data-filter-jump="coins" aria-label="筛选硬币与近景典籍">
+              <button type="button" class="playing-card card-right suit-card-red" data-filter-jump="mentalism" aria-label="筛选心灵与 ESP 典籍">
                 <span class="card-corner top">
                   <span class="rank">Q</span>
-                  <span class="pip">♦</span>
+                  <span class="pip">♥</span>
                 </span>
                 <span class="card-center">
-                  <span class="center-pip">♦</span>
-                  <span class="center-caption">硬币近景</span>
+                  <span class="center-pip">♥</span>
+                  <span class="center-caption">心灵 · ESP</span>
                 </span>
                 <span class="card-corner bottom" aria-hidden="true">
                   <span class="rank">Q</span>
-                  <span class="pip">♦</span>
+                  <span class="pip">♥</span>
                 </span>
               </button>
             </div>
@@ -208,7 +208,7 @@
     <!-- Ornamental Divider -->
     <div class="suit-divider container" aria-hidden="true">
       <span class="rule"></span>
-      <span class="pips">♠ &nbsp; ♥ &nbsp; ♣ &nbsp; ♦</span>
+      <span class="pips">♠ ♥ ♣ ♦ &nbsp;·&nbsp; ○ ＋ ≋ □ ☆</span>
       <span class="rule"></span>
     </div>
 
@@ -226,7 +226,7 @@
               type="search"
               id="searchInput"
               class="search-input"
-              placeholder="搜索书名、作者、章节或术语（如：硬币穿桌、错引）…"
+              placeholder="搜索书名、作者、章节或术语（如：巴格拉斯、ESP、硬币穿桌）…"
               autocomplete="off"
             />
           </div>
@@ -255,9 +255,9 @@
         <div class="section-head">
           <div>
             <p class="section-kicker">LEXICON · 译名手记</p>
-            <h2 class="section-title">近景魔术核心术语卡片</h2>
+            <h2 class="section-title">近景、纸牌与心灵核心术语卡片</h2>
           </div>
-          <p class="section-sub">摘自馆藏译本的《对照阅读》译例，统一全站中英译名口径。</p>
+          <p class="section-sub">汇集《斯莱迪尼的魔术》与《巴格拉斯效应 / 聚焦 / 棱镜》三书校订译例。</p>
         </div>
 
         <div id="lexiconGrid" class="lexicon-grid">
@@ -331,8 +331,8 @@
       <div class="modal-tabs" role="tablist" aria-label="典籍内容视图">
         <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="overview">版本与下载</button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="toc">全书目录</button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="glossary">译名术语表</button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="excerpt">序言中英试读</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="glossary" id="tabGlossaryBtn">译名术语表</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="excerpt">试读节选</button>
       </div>
 
       <div class="modal-body" id="modalBody">
